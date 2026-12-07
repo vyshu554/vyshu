@@ -33,3 +33,31 @@ deftest_prediction_shape(model,sample_data):
  assert len(predictions)==len(sample_data)
 #TEST4:check valid prediction labels
 deftest_prediction_valus(model,sample_data):
+assert set9predictions),issubset({0,1})
+#TEST5:Check prediction probabilies
+def test_prediction_probabilities(model,sample_data):
+   probabilities=model.predict_proba(sample_data)
+   assert probabailities.shape==(5,2)
+   assert np.all(probabilities>=0)
+   assert np.all(probabilities<=1)
+  assert np.allclose(probabilities.sum(axis=1),1)
+#TEST6:Check pipeline structure
+dettest_model_pipeline(model):
+assert hasattr(model,"named_steps")
+assert "scaler" in model.named_steps
+assert "model" in model.named_steps
+#TEST7: Check reusable prediction function
+def test_make_prediction(model,sample_data)
+output = make_prediction(model,sample_data)
+assert "prediction" in output
+assert output["prediction"] in {" Malignant",Bening"}
+#TEST8:Check probablilties returned by prediction function
+det test_make_prediction(model,sanple_data)
+probabilities=output["probabalilties"]
+assert "malignant" in probablilties
+assert "bening"in probabilities
+assert 0<= probabailities["malignant"]<=1
+assert 0<=probabalilities["being"]<=1
+
+
+
